@@ -1,11 +1,6 @@
 "use client";
 
-declare global {
-  interface Window {
-    SpeechRecognition: any;
-    webkitSpeechRecognition: any;
-  }
-}
+
 
 export {};
 
@@ -45,16 +40,17 @@ type PatientInfo = {
 };
 
 /* ---------- Speech API Types ---------- */
-declare global {
-  interface Window {
-    webkitSpeechRecognition: new () => SpeechRecognition;
-    SpeechRecognition: new () => SpeechRecognition;
-  }
-}
+// declare global {
+//   interface Window {
+//     webkitSpeechRecognition: new () => SpeechRecognition;
+//     SpeechRecognition: new () => SpeechRecognition;
+//   }
+// }
 
-interface SpeechRecognitionEvent extends Event {
-  results: SpeechRecognitionResultList;
-}
+
+// interface SpeechRecognitionEvent extends Event {
+//   results: SpeechRecognitionResultList;
+// }
 
 export default function DoctorAssistantPage() {
   const router = useRouter();

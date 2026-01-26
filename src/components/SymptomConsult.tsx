@@ -1,11 +1,6 @@
 "use client";
 
-declare global {
-  interface Window {
-    SpeechRecognition: any;
-    webkitSpeechRecognition: any;
-  }
-}
+
 
 export {};
 
@@ -34,6 +29,12 @@ const quickSymptoms = [
   "Body Pain",
 ];
 
+// declare global {
+//   interface Window {
+//     SpeechRecognition: any;
+//     webkitSpeechRecognition: any;
+//   }
+// }
 export default function SymptomConsult() {
   const router = useRouter();
 
@@ -68,7 +69,7 @@ export default function SymptomConsult() {
   //   recognition.start();
   // };
 
-  const startListening = (): void => {
+const startListening = (): void => {
   if (typeof window === "undefined") return;
 
   const SpeechRecognition =
@@ -81,7 +82,7 @@ export default function SymptomConsult() {
 
   const recognition = new SpeechRecognition();
 
-  recognition.lang = language === "hi" ? "hi-IN" : "en-US";
+  recognition.lang = "en-IN";
   recognition.interimResults = false;
   recognition.continuous = false;
 
@@ -89,7 +90,7 @@ export default function SymptomConsult() {
 
   recognition.onresult = (event: any) => {
     const transcript = event.results[0][0].transcript;
-    setInput((prev) => (prev ? prev + " " : "") + transcript);
+    setText((prev) => (prev ? prev + " " : "") + transcript);
   };
 
   recognition.onerror = () => setListening(false);
@@ -97,7 +98,6 @@ export default function SymptomConsult() {
 
   recognition.start();
 };
-
 
 
   // 🔥 Analyze Handler
