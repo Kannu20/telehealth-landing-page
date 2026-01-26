@@ -1,3 +1,13 @@
+'use client'
+declare global {
+  interface Window {
+    webkitSpeechRecognition: any;
+    SpeechRecognition: any;
+  }
+}
+
+export {};
+
 
 import Stats from "../components/Stats";
 import Services from "../components/Services";

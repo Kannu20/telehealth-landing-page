@@ -1,5 +1,15 @@
 "use client";
 
+declare global {
+  interface Window {
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
+  }
+}
+
+export {};
+
+
 import { useState } from "react";
 import {
   Mic,
@@ -33,46 +43,62 @@ export default function SymptomConsult() {
   const [step, setStep] = useState<"analyzing" | "result">("analyzing");
 
   // 🎤 Speech to Text
-  const startListening = () => {
-    const SpeechRecognition =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+  // const startListening = () => {
+  //   const SpeechRecognition =
+  //     (window as any).SpeechRecognition ||
+  //     (window as any).webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-      alert("Speech recognition not supported in this browser");
-      return;
-    }
+  //   if (!SpeechRecognition) {
+  //     alert("Speech recognition not supported in this browser");
+  //     return;
+  //   }
 
-    const recognition = new SpeechRecognition();
-    // recognition.lang = "hi-IN";
-    recognition.lang = "en-IN";
-    recognition.continuous = false;
+  //   const recognition = new SpeechRecognition();
+  //   // recognition.lang = "hi-IN";
+  //   recognition.lang = "en-IN";
+  //   recognition.continuous = false;
 
-    recognition.onstart = () => setListening(true);
-    recognition.onend = () => setListening(false);
+  //   recognition.onstart = () => setListening(true);
+  //   recognition.onend = () => setListening(false);
 
-    recognition.onresult = (event: any) => {
-      setText((prev) => prev + " " + event.results[0][0].transcript);
-    };
+  //   recognition.onresult = (event: any) => {
+  //     setText((prev) => prev + " " + event.results[0][0].transcript);
+  //   };
 
-    recognition.start();
+  //   recognition.start();
+  // };
+
+  const startListening = (): void => {
+  if (typeof window === "undefined") return;
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Speech recognition not supported in this browser");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = language === "hi" ? "hi-IN" : "en-US";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onstart = () => setListening(true);
+
+  recognition.onresult = (event: any) => {
+    const transcript = event.results[0][0].transcript;
+    setInput((prev) => (prev ? prev + " " : "") + transcript);
   };
 
-//   const startListening = (lang: "hi-IN" | "en-IN") => {
-//   const SpeechRecognition =
-//     (window as any).SpeechRecognition ||
-//     (window as any).webkitSpeechRecognition;
+  recognition.onerror = () => setListening(false);
+  recognition.onend = () => setListening(false);
 
-//   const recognition = new SpeechRecognition();
-//   recognition.lang = lang;
-//   recognition.continuous = false;
+  recognition.start();
+};
 
-//   recognition.onresult = (event: any) => {
-//     setText((prev) => prev + " " + event.results[0][0].transcript);
-//   };
 
-//   recognition.start();
-// };
 
   // 🔥 Analyze Handler
   const handleAnalyze = () => {

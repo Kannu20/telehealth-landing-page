@@ -1,5 +1,15 @@
 "use client";
 
+declare global {
+  interface Window {
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
+  }
+}
+
+export {};
+
+
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -90,28 +100,58 @@ export default function DoctorAssistantPage() {
   const isHindi = (text: string) => /[\u0900-\u097F]/.test(text);
 
   /* ---------- Speech → Text ---------- */
+  // const startListening = (): void => {
+  //   if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window))
+  //     return;
+
+  //   const SpeechRecognitionClass =
+  //     window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  //   const recognition = new SpeechRecognitionClass();
+  //   // recognition.lang = language === "en" ? "en-US" : "hi-IN";
+  //   recognition.lang = language === "hi" ? "hi-IN" : "en-US";
+  //   recognition.interimResults = false;
+
+  //   setListening(true);
+  //   recognition.start();
+
+  //   recognition.onresult = (e: SpeechRecognitionEvent) => {
+  //     setInput(e.results[0][0].transcript);
+  //   };
+
+  //   recognition.onend = () => setListening(false);
+  //   recognition.onerror = () => setListening(false);
+  // };
+
   const startListening = (): void => {
-    if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window))
-      return;
+  if (typeof window === "undefined") return;
 
-    const SpeechRecognitionClass =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    const recognition = new SpeechRecognitionClass();
-    // recognition.lang = language === "en" ? "en-US" : "hi-IN";
-    recognition.lang = language === "hi" ? "hi-IN" : "en-US";
-    recognition.interimResults = false;
+  if (!SpeechRecognition) {
+    alert("Speech recognition not supported in this browser");
+    return;
+  }
 
-    setListening(true);
-    recognition.start();
+  const recognition = new SpeechRecognition();
 
-    recognition.onresult = (e: SpeechRecognitionEvent) => {
-      setInput(e.results[0][0].transcript);
-    };
+  recognition.lang = language === "hi" ? "hi-IN" : "en-US";
+  recognition.interimResults = false;
+  recognition.continuous = false;
 
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
+  recognition.onstart = () => setListening(true);
+
+  recognition.onresult = (event: any) => {
+    const transcript = event.results[0][0].transcript;
+    setInput((prev) => (prev ? prev + " " : "") + transcript);
   };
+
+  recognition.onerror = () => setListening(false);
+  recognition.onend = () => setListening(false);
+
+  recognition.start();
+};
 
   /* ---------- Text → Speech ---------- */
   const speak = (text: string) => {
