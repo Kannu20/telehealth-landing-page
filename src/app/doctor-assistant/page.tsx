@@ -1,10 +1,5 @@
 "use client";
 
-
-
-export {};
-
-
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -169,12 +164,16 @@ export default function DoctorAssistantPage() {
     if (intakeStep === "name") {
       setPatient((p) => ({ ...p, name: userText }));
       setMessages((m) => [
-        ...m,
-        { role: "user", text: userText },
-        { role: "ai", text: "hi" ? "Age?" : "उम्र?" },
-      ]);
-      setIntakeStep("age");
-      return;
+  ...m,
+  { role: "user", text: userText },
+  {
+    role: "ai",
+    text: language === "hi" ? "उम्र?" : "Age?",
+  },
+]);
+setIntakeStep("age");
+return;
+
     }
 
     if (intakeStep === "age") {
@@ -182,7 +181,9 @@ export default function DoctorAssistantPage() {
       setMessages((m) => [
         ...m,
         { role: "user", text: userText },
-        { role: "ai", text: "hi" ? "Gender?" : "लिंग?" },
+        { 
+          role: "ai", text: "hi" ? "Gender?" : "लिंग?",
+        },
       ]);
       setIntakeStep("gender");
       return;
