@@ -7,6 +7,9 @@ import {
   Phone,
   ShieldCheck,
   Stethoscope,
+  FileText,
+  HelpCircle,
+  BookOpen,
 } from "lucide-react";
 
 export default function Footer() {
@@ -19,9 +22,9 @@ export default function Footer() {
       className="relative bg-slate-900 text-slate-300 overflow-hidden"
     >
       {/* SOFT TOP GLOW */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-purple-600/10 blur-3xl" />
+      <div className="absolute -top-27 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-purple-600/10 blur-3xl" />
 
-      <div className="relative max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-12">
+      <div className="relative max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-4 gap-12">
 
         {/* BRAND */}
         <div>
@@ -46,22 +49,37 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* LINKS */}
+        {/* WHY CHOOSE US */}
         <div>
           <h4 className="font-semibold text-white mb-5">
-            Quick Links
+            Why Choose Us
+          </h4>
+          <ul className="space-y-3 text-sm text-slate-400">
+            <li>✔ Verified doctors & specialists</li>
+            <li>✔ AI-assisted clinical insights</li>
+            <li>✔ Secure video consultations</li>
+            <li>✔ 24/7 availability</li>
+          </ul>
+        </div>
+
+        {/* RESOURCES */}
+        <div>
+          <h4 className="font-semibold text-white mb-5">
+            Resources
           </h4>
           <ul className="space-y-3 text-sm">
-            {["About Us", "Services", "Privacy Policy", "Terms & Conditions"].map(
-              (link, i) => (
-                <li
-                  key={i}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {link}
-                </li>
-              )
-            )}
+            <li className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+              <BookOpen className="w-4 h-4 text-purple-400" />
+              Health Blog
+            </li>
+            <li className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+              <HelpCircle className="w-4 h-4 text-purple-400" />
+              FAQs & Support
+            </li>
+            <li className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+              <FileText className="w-4 h-4 text-purple-400" />
+              Privacy Policy
+            </li>
           </ul>
         </div>
 
@@ -79,7 +97,7 @@ export default function Footer() {
 
             <div className="flex items-center gap-3 hover:text-white transition-colors cursor-pointer">
               <Phone className="w-4 h-4 text-purple-400" />
-              +91 98765 43210
+              +91 96028 70828
             </div>
           </div>
         </div>
@@ -87,10 +105,10 @@ export default function Footer() {
       </div>
 
       {/* BOTTOM BAR */}
-      <div className="border-t border-slate-800 text-center py-5 text-xs text-slate-500">
-        © 2025 Telehealth Platform. All rights reserved.
+      <div className="border-t border-slate-800 text-center py-6 text-xs text-slate-500 px-6">
+        © 2025 Telehealth Platform. All rights reserved. <br />
+        This platform does not replace emergency medical services.
       </div>
     </motion.footer>
   );
 }
-

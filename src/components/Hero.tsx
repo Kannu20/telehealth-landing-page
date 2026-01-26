@@ -3,17 +3,24 @@
 
 import { motion } from "framer-motion";
 import { ShieldCheck, Clock, Stethoscope } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
-
+  
+   const router = useRouter();
   return (
-    <section className="relative pt-32 pb-24 overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+    <section className="
+  relative pt-32 pb-24 overflow-hidden
+  bg-gradient-to-r
+  from-blue-400 via-indigo-400 to-blue-400
+  text-white
+">
 
-      {/* BACKGROUND GLOW ORBS */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-400/30 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 -right-24 w-96 h-96 bg-blue-400/30 rounded-full blur-3xl" />
+      {/* SOFT BACKGROUND GLOW ORBS */}
+      
 
-      <div className="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+
 
         {/* LEFT CONTENT */}
         <motion.div
@@ -36,7 +43,7 @@ export default function Hero() {
               Quality Healthcare at
             </span>
             <br />
-            <span className="text-blue-700">
+            <span className="text-purple-900">
               Your Fingertips
             </span>
           </motion.h1>
@@ -62,6 +69,7 @@ export default function Hero() {
             }}
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => router.push("/book-consultation")}
             className="
     mt-8 px-8 py-4
     bg-white/95 text-purple-800
@@ -70,7 +78,8 @@ export default function Hero() {
     transition-all cursor-pointer
   "
           >
-            Book Consultation Now
+            Consult Now
+
           </motion.button>
 
           {/* TRUST BADGES */}

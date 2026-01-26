@@ -8,6 +8,7 @@ import Hero from "../components/Hero";
 import Testimonials from "../components/Testimonial";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+// import AboutUs from "../components/about";
 
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <Services />
       <HowItWorks />
       <AiFeatures />
+      {/* <AboutUs /> */}
       <Testimonials />
       <FinalCTA />
       <Footer />
